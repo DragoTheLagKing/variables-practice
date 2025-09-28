@@ -1,0 +1,73 @@
+/* im gonna try to use css variables */
+
+:root {
+    --main-bg-color: #020617;
+    --main-text-color: white;
+}
+
+body {
+    background-color: var(--main-bg-color);
+    color: var(--main-text-color);
+    font-family: Arial,sans-serif;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    
+}
+
+.card{
+    background-color: rgb(53, 45, 105);
+    width: 300px;
+    height: 400px;
+    text-align: center;
+    margin: auto;
+    border-radius: 15px;
+    position: relative;
+    margin-top: 100px;
+    transition: all 0.5s ease, transform 0.3s ease;
+}
+
+.card h1{
+    padding-top: 150px;
+}
+.card:hover{
+    background-color: rgb(30, 26, 61);
+    cursor: pointer
+}
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+
+.card:hover::after, .card:active::before{
+    cursor: pointer;
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -2;
+    padding: 2px;
+    border-radius: 15px;
+    background: conic-gradient(from var(--angle), red, blue, red);
+    animation: 3s spin linear infinite;
+}
+.card::before{
+    filter: blur(1.5rem);
+}
+
+@keyframes spin {
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
